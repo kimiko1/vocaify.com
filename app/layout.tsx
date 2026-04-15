@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
-import { Inter, Geist } from "next/font/google";
-import { Providers } from "./providers";
 import { cn } from "@/lib/utils";
-
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
+import { Providers } from "./providers";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -24,7 +23,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("h-full", "antialiased", inter.variable, "font-sans", geist.variable)}
+      className={cn("h-full", "antialiased", inter.variable, "font-sans")}
     >
       <body className="min-h-screen bg-slate-900 text-slate-100">
         <Providers>{children}</Providers>

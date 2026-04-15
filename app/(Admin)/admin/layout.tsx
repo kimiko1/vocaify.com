@@ -1,10 +1,11 @@
 "use client";
 
 import { Switch } from "@/components/ui/switch";
+import { useSession } from "next-auth/react";
+import { useTheme } from "next-themes";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useThemeContext } from "../../providers";
 
 export default function AdminLayout({
   children,
@@ -12,7 +13,7 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const { theme, setTheme } = useThemeContext();
+  const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -28,6 +29,9 @@ export default function AdminLayout({
   const handleThemeToggle = () => {
     setTheme(isDark ? "light" : "dark");
   };
+  const { data: session, status } = useSession();
+  console.log("Session:", session);
+  console.log("Status:", status);
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-950 dark:bg-slate-950 dark:text-slate-50">

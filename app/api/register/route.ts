@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
-import bcrypt from "bcryptjs";
 import { NextRequest, NextResponse } from "next/server";
+import { hashPassword } from "@/lib/password";
 
 export async function POST(request: NextRequest) {
   try {
@@ -26,8 +26,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Hasher le mot de passe
-    const hashedPassword = await bcrypt.hash(password, 12);
+    const hashedPassword = await hashPassword(password);
 
     // Créer l'utilisateur
     const user = await prisma.user.create({

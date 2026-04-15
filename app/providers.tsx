@@ -1,24 +1,14 @@
 "use client";
 
 import { SessionProvider } from "next-auth/react";
-import { createContext, useContext, useState } from "react";
-
-const ThemeContext = createContext({
-  theme: "light",
-  setTheme: (_: string) => {},
-});
-
-export function useThemeContext() {
-  return useContext(ThemeContext);
-}
+import { ThemeProvider } from "next-themes";
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState("light");
   return (
     <SessionProvider>
-      <ThemeContext.Provider value={{ theme, setTheme }}>
+      <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
         {children}
-      </ThemeContext.Provider>
+      </ThemeProvider>
     </SessionProvider>
   );
 }

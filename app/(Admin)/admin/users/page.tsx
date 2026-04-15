@@ -46,8 +46,8 @@ export default async function UsersPage() {
               Liste des comptes
             </h1>
             <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-              Recherchez, modifiez ou désactivez des utilisateurs dans votre
-              espace d’administration.
+              modifiez ou désactivez des utilisateurs dans votre espace
+              d’administration.
             </p>
           </div>
 
