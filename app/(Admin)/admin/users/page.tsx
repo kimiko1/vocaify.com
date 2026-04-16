@@ -1,13 +1,35 @@
+import { Button } from "@/components/ui/button";
 import { prisma } from "@/lib/prisma";
+import { CreateUserForm } from "./createUserForm";
+import { EditUserForm } from "./editUserForm";
+import { deleteUserAction } from "./userActions";
+import { UsersFeedbackToast } from "./usersFeedbackToast";
 
 type User = {
   id: string;
   name: string | null;
   email: string | null;
   emailVerified: Date | null;
+  role: {
+    name: string;
+  } | null;
 };
 
-const formatUserRole = () => "Utilisateur";
+type Role = {
+  id: string;
+  name: string;
+};
+
+type UsersPageProps = {
+  searchParams?: {
+    status?: string;
+    error?: string;
+    form?: string;
+    userId?: string;
+  };
+};
+
+const formatUserRole = (user: User) => user.role?.name ?? "Sans role";
 
 const formatUserStatus = (user: User) =>
   user.emailVerified ? "Actif" : "En attente";
@@ -17,7 +39,36 @@ const statusClasses = (user: User) =>
     ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300"
     : "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300";
 
-export default async function UsersPage() {
+const successMessages: Record<string, string> = {
+  created: "L’utilisateur a bien ete cree.",
+  deleted: "L’utilisateur a bien ete supprime.",
+  updated: "L’utilisateur a bien ete mis a jour.",
+};
+
+const errorMessages: Record<string, string> = {
+  missing_fields: "Le nom, l’email et le mot de passe sont obligatoires.",
+  invalid_email: "L’adresse email n’est pas valide.",
+  weak_password: "Le mot de passe doit contenir au moins 8 caracteres.",
+  missing_role: "Le role est obligatoire.",
+  invalid_role: "Le role selectionne est introuvable.",
+  duplicate_email: "Un utilisateur avec cet email existe deja.",
+  missing_user_id: "Impossible de retrouver l’utilisateur a supprimer.",
+  delete_failed: "La suppression de l’utilisateur a echoue. Reessayez.",
+  invalid_verification_status:
+    "Le statut de verification selectionne est invalide.",
+  update_failed: "La mise a jour de l’utilisateur a echoue. Reessayez.",
+  unknown: "La creation de l’utilisateur a echoue. Reessayez.",
+};
+
+export default async function UsersPage({ searchParams }: UsersPageProps) {
+  const roles = (await prisma.role.findMany({
+    orderBy: { name: "asc" },
+    select: {
+      id: true,
+      name: true,
+    },
+  })) as Role[];
+
   const users = (await prisma.user.findMany({
     orderBy: { createdAt: "desc" },
     select: {
@@ -25,6 +76,11 @@ export default async function UsersPage() {
       name: true,
       email: true,
       emailVerified: true,
+      role: {
+        select: {
+          name: true,
+        },
+      },
     },
   })) as User[];
 
@@ -33,9 +89,33 @@ export default async function UsersPage() {
     (user) => user.emailVerified !== null,
   ).length;
   const pendingUsers = totalUsers - activeUsers;
+  const successMessage = searchParams?.status
+    ? successMessages[searchParams.status]
+    : null;
+  const errorMessage = searchParams?.error
+    ? errorMessages[searchParams.error]
+    : null;
+  const actionForm = searchParams?.form;
+  const actionUserId = searchParams?.userId;
+  const createStatus =
+    actionForm === "create" ? searchParams?.status : undefined;
+  const feedbackKey = [
+    searchParams?.status,
+    searchParams?.error,
+    actionForm,
+    actionUserId,
+  ]
+    .filter(Boolean)
+    .join(":");
 
   return (
     <div className="space-y-8">
+      <UsersFeedbackToast
+        successMessage={successMessage}
+        errorMessage={errorMessage}
+        feedbackKey={feedbackKey}
+      />
+
       <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-950">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -52,12 +132,13 @@ export default async function UsersPage() {
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <button className="inline-flex items-center justify-center rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-200 dark:text-slate-950 dark:hover:bg-slate-300">
-              + Ajouter un utilisateur
-            </button>
-            <button className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-transparent px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
-              Exporter CSV
-            </button>
+            <CreateUserForm
+              roles={roles}
+              status={createStatus}
+              shouldOpenOnLoad={
+                actionForm === "create" && Boolean(errorMessage)
+              }
+            />
           </div>
         </div>
       </section>
@@ -138,7 +219,7 @@ export default async function UsersPage() {
                     </div>
                   </td>
                   <td className="px-6 py-5 text-slate-700 dark:text-slate-200">
-                    {formatUserRole()}
+                    {formatUserRole(user)}
                   </td>
                   <td className="px-6 py-5">
                     <span
@@ -149,12 +230,20 @@ export default async function UsersPage() {
                   </td>
                   <td className="px-6 py-5">
                     <div className="flex flex-wrap gap-2">
-                      <button className="rounded-full border border-slate-200 bg-transparent px-3 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
-                        Modifier
-                      </button>
-                      <button className="rounded-full border border-slate-200 bg-transparent px-3 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
-                        Supprimer
-                      </button>
+                      <EditUserForm
+                        user={user}
+                        shouldOpenOnLoad={
+                          actionForm === "update" && actionUserId === user.id
+                        }
+                      />
+                      <form action={deleteUserAction.bind(null, user.id)}>
+                        <Button
+                          type="submit"
+                          className="rounded-full border border-slate-200 bg-transparent px-3 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                        >
+                          Supprimer
+                        </Button>
+                      </form>
                     </div>
                   </td>
                 </tr>

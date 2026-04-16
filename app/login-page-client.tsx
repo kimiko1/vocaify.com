@@ -224,7 +224,6 @@ export default function LoginPageClient() {
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
               Si tu n&apos;as pas encore de compte credentials, cree-le ici.
             </p>
-
             <form onSubmit={handleRegister} className="mt-6 space-y-4">
               <input
                 type="text"
@@ -257,6 +256,16 @@ export default function LoginPageClient() {
                 className="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-medium text-slate-900 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-900"
               >
                 {registerLoading ? "Creation..." : "Creer mon compte"}
+              </button>
+            </form>
+            // deconnection
+            <form action="">
+              <button
+                type="button"
+                onClick={() => signOut({ callbackUrl: "/" })}
+                className="mt-4 w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-900"
+              >
+                Se deconnecter
               </button>
             </form>
           </div>

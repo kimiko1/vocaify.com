@@ -25,7 +25,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn("h-full", "antialiased", inter.variable, "font-sans")}
     >
-      <body className="min-h-screen bg-slate-900 text-slate-100">
+      <body className="">
         <Providers>{children}</Providers>
       </body>
     </html>
