@@ -1,8 +1,10 @@
 "use client";
 
 import { useSession } from "next-auth/react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
+
+const MIN_SYNC_GAP_MS = 30_000;
 
 type SessionRoleSyncProps = {
   requiredRole: "admin" | "teacher";
@@ -14,10 +16,31 @@ function normalizeRoleName(value: string | null | undefined) {
 
 export function SessionRoleSync({ requiredRole }: SessionRoleSyncProps) {
   const { data: session, status, update } = useSession();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
   const router = useRouter();
   const hasSyncedOnMount = useRef(false);
+  const lastSyncedAtRef = useRef(0);
+  const isSyncingRef = useRef(false);
+
+  const syncSession = async (force: boolean) => {
+    const now = Date.now();
+
+    if (isSyncingRef.current) {
+      return;
+    }
+
+    if (!force && now - lastSyncedAtRef.current < MIN_SYNC_GAP_MS) {
+      return;
+    }
+
+    isSyncingRef.current = true;
+
+    try {
+      await update();
+      lastSyncedAtRef.current = now;
+    } finally {
+      isSyncingRef.current = false;
+    }
+  };
 
   useEffect(() => {
     if (hasSyncedOnMount.current) {
@@ -25,24 +48,26 @@ export function SessionRoleSync({ requiredRole }: SessionRoleSyncProps) {
     }
 
     hasSyncedOnMount.current = true;
-    void update();
+    void syncSession(true);
   }, [update]);
 
   useEffect(() => {
-    void update();
-  }, [pathname, searchParams, update]);
-
-  useEffect(() => {
-    const syncSession = () => {
-      void update();
+    const handleFocus = () => {
+      void syncSession(false);
     };
 
-    window.addEventListener("focus", syncSession);
-    document.addEventListener("visibilitychange", syncSession);
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        void syncSession(false);
+      }
+    };
+
+    window.addEventListener("focus", handleFocus);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
-      window.removeEventListener("focus", syncSession);
-      document.removeEventListener("visibilitychange", syncSession);
+      window.removeEventListener("focus", handleFocus);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, [update]);
 

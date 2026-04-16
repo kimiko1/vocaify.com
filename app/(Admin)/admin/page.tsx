@@ -4,7 +4,7 @@ import Link from "next/link";
 const ACTIVE_PRESENCE_WINDOW_MINUTES = 5;
 
 const formatDate = (value: Date) =>
-  new Intl.DateTimeFormat("fr-FR", {
+  new Intl.DateTimeFormat("en-GB", {
     day: "2-digit",
     month: "short",
     year: "numeric",
@@ -20,14 +20,14 @@ const formatRelativeDays = (value: Date) => {
   );
 
   if (diffInDays === 0) {
-    return "Aujourd’hui";
+    return "Today";
   }
 
   if (diffInDays === 1) {
-    return "Hier";
+    return "Yesterday";
   }
 
-  return `Il y a ${diffInDays} jours`;
+  return `${diffInDays} days ago`;
 };
 
 const percentage = (value: number, total: number) => {
@@ -53,20 +53,20 @@ const formatRelativeMinutes = (value: Date) => {
   );
 
   if (diffInMinutes <= 1) {
-    return "À l’instant";
+    return "Just now";
   }
 
   if (diffInMinutes < 60) {
-    return `Il y a ${diffInMinutes} min`;
+    return `${diffInMinutes} min ago`;
   }
 
   const diffInHours = Math.round(diffInMinutes / 60);
 
   if (diffInHours === 1) {
-    return "Il y a 1 h";
+    return "1 hour ago";
   }
 
-  return `Il y a ${diffInHours} h`;
+  return `${diffInHours} hours ago`;
 };
 
 type RecentPresence = {
@@ -177,28 +177,28 @@ export default async function Dashboard() {
         <div className="grid gap-6 bg-[radial-gradient(circle_at_top_left,_rgba(15,23,42,0.08),_transparent_35%),linear-gradient(135deg,_rgba(248,250,252,1),_rgba(241,245,249,0.9))] p-6 dark:bg-[radial-gradient(circle_at_top_left,_rgba(148,163,184,0.14),_transparent_35%),linear-gradient(135deg,_rgba(2,6,23,1),_rgba(15,23,42,0.96))] lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)] lg:p-8">
           <div>
             <p className="text-sm font-medium uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-              Vue d’ensemble
+              Overview
             </p>
             <h1 className="mt-3 text-3xl font-semibold text-slate-950 dark:text-white">
-              Dashboard admin
+              Admin dashboard
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">
-              Surveille la croissance des comptes, l’activité des sessions et
-              l’adoption de l’authentification depuis un seul écran.
+              Track account growth, live session activity, and authentication
+              adoption from one screen.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
+                href="/admin/roles"
+                className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                Manage roles
+              </Link>
+              <Link
                 href="/admin/users"
                 className="inline-flex items-center justify-center rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-200 dark:text-slate-950 dark:hover:bg-slate-300"
               >
-                Gérer les utilisateurs
-              </Link>
-              <Link
-                href="/admin/lessons"
-                className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-800"
-              >
-                Ouvrir les leçons
+                Manage users
               </Link>
             </div>
           </div>
@@ -206,37 +206,37 @@ export default async function Dashboard() {
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-3xl border border-slate-200 bg-white/80 p-5 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80">
               <p className="text-xs uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-                Comptes
+                Accounts
               </p>
               <p className="mt-3 text-3xl font-semibold text-slate-950 dark:text-white">
                 {totalUsers}
               </p>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                {verifiedUsers} vérifiés, {pendingUsers} en attente
+                {verifiedUsers} verified, {pendingUsers} pending
               </p>
             </div>
 
             <div className="rounded-3xl border border-slate-200 bg-white/80 p-5 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80">
               <p className="text-xs uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-                Utilisateurs en ligne
+                Online users
               </p>
               <p className="mt-3 text-3xl font-semibold text-slate-950 dark:text-white">
                 {activeUsers}
               </p>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                vus dans les {ACTIVE_PRESENCE_WINDOW_MINUTES} dernières minutes
+                seen in the last {ACTIVE_PRESENCE_WINDOW_MINUTES} minutes
               </p>
             </div>
 
             <div className="rounded-3xl border border-slate-200 bg-white/80 p-5 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80">
               <p className="text-xs uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-                Vérification
+                Verification
               </p>
               <p className="mt-3 text-3xl font-semibold text-slate-950 dark:text-white">
                 {verifiedRate}%
               </p>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                des comptes ont validé leur email
+                of accounts have verified their email
               </p>
             </div>
 
@@ -248,7 +248,7 @@ export default async function Dashboard() {
                 {oauthCoverage}%
               </p>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                {linkedAccounts} liaisons OAuth pour {totalUsers} comptes
+                {linkedAccounts} OAuth links across {totalUsers} accounts
               </p>
             </div>
           </div>
@@ -260,24 +260,24 @@ export default async function Dashboard() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-sm font-medium uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-                Nouveaux comptes
+                New accounts
               </p>
               <h2 className="mt-3 text-2xl font-semibold text-slate-950 dark:text-white">
-                Arrivées récentes
+                Recent arrivals
               </h2>
             </div>
             <Link
               href="/admin/users"
               className="text-sm font-medium text-slate-600 transition hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
             >
-              Voir tout
+              View all
             </Link>
           </div>
 
           <div className="mt-6 space-y-4">
             {recentUsers.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-6 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
-                Aucun utilisateur récent à afficher.
+                No recent users to display.
               </div>
             ) : (
               recentUsers.map((user) => (
@@ -287,10 +287,10 @@ export default async function Dashboard() {
                 >
                   <div>
                     <p className="font-semibold text-slate-900 dark:text-white">
-                      {user.name ?? "Utilisateur inconnu"}
+                      {user.name ?? "Unknown user"}
                     </p>
                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                      {user.email ?? "Email indisponible"}
+                      {user.email ?? "Email unavailable"}
                     </p>
                   </div>
                   <div className="text-right">
@@ -301,7 +301,7 @@ export default async function Dashboard() {
                           : "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300"
                       }`}
                     >
-                      {user.emailVerified ? "Actif" : "En attente"}
+                      {user.emailVerified ? "Active" : "Pending"}
                     </span>
                     <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
                       {formatRelativeDays(user.createdAt)}
@@ -316,17 +316,17 @@ export default async function Dashboard() {
         <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-950">
           <div>
             <p className="text-sm font-medium uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-              Activité sessions
+              Session activity
             </p>
             <h2 className="mt-3 text-2xl font-semibold text-slate-950 dark:text-white">
-              Présence en direct
+              Live presence
             </h2>
           </div>
 
           <div className="mt-6 space-y-4">
             {recentPresence.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-6 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
-                Aucun utilisateur en ligne sur la fenêtre récente.
+                No user is online in the recent time window.
               </div>
             ) : (
               recentPresence.map((presence) => (
@@ -337,14 +337,14 @@ export default async function Dashboard() {
                   <div className="flex items-center justify-between gap-4">
                     <div>
                       <p className="font-semibold text-slate-900 dark:text-white">
-                        {presence.user.name ?? "Utilisateur inconnu"}
+                        {presence.user.name ?? "Unknown user"}
                       </p>
                       <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                        {presence.user.email ?? "Email indisponible"}
+                        {presence.user.email ?? "Email unavailable"}
                       </p>
                       <div className="mt-2 flex flex-wrap gap-2 text-xs">
                         <span className="inline-flex rounded-full bg-slate-200 px-2.5 py-1 font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-                          {presence.user.role?.name ?? "Sans role"}
+                          {presence.user.role?.name ?? "No role"}
                         </span>
                         {presence.lastPath ? (
                           <span className="inline-flex rounded-full bg-sky-100 px-2.5 py-1 font-medium text-sky-700 dark:bg-sky-950/40 dark:text-sky-300">
@@ -356,7 +356,7 @@ export default async function Dashboard() {
                     <div className="text-right text-xs text-slate-500 dark:text-slate-400">
                       <p>{formatRelativeMinutes(presence.lastSeenAt)}</p>
                       <p className="mt-1">
-                        Vu le {formatDate(presence.lastSeenAt)}
+                        Seen on {formatDate(presence.lastSeenAt)}
                       </p>
                     </div>
                   </div>
@@ -369,10 +369,10 @@ export default async function Dashboard() {
         <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-950">
           <div>
             <p className="text-sm font-medium uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-              Santé de la plateforme
+              Platform health
             </p>
             <h2 className="mt-3 text-2xl font-semibold text-slate-950 dark:text-white">
-              Adoption auth
+              Auth adoption
             </h2>
           </div>
 
@@ -380,7 +380,7 @@ export default async function Dashboard() {
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex items-center justify-between gap-4 text-sm">
                 <span className="text-slate-600 dark:text-slate-400">
-                  Comptes avec mot de passe
+                  Accounts with password
                 </span>
                 <span className="font-semibold text-slate-950 dark:text-white">
                   {passwordUsers}
@@ -393,19 +393,18 @@ export default async function Dashboard() {
                 />
               </div>
               <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                {passwordRate}% des comptes utilisent une authentification par
-                mot de passe.
+                {passwordRate}% of accounts use password-based authentication.
               </p>
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
               <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
-                Fournisseurs OAuth
+                OAuth providers
               </p>
               <div className="mt-3 space-y-3">
                 {providerAccounts.length === 0 ? (
                   <p className="text-sm text-slate-500 dark:text-slate-400">
-                    Aucun fournisseur OAuth connecté pour le moment.
+                    No OAuth provider is connected yet.
                   </p>
                 ) : (
                   providerAccounts.map((provider) => (

@@ -30,14 +30,14 @@ function SubmitActions() {
   return (
     <div className="sticky bottom-0 flex flex-col-reverse gap-3 border-t border-slate-200 bg-white/95 pt-4 pb-1 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-xs text-slate-500 dark:text-slate-400">
-        Les langues alimentent le formulaire de creation des lecons.
+        Languages feed the lesson creation form.
       </p>
       <div className="flex items-center justify-end gap-3">
         <DialogClose
           disabled={pending}
           className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
         >
-          Annuler
+          Cancel
         </DialogClose>
         <Button
           type="submit"
@@ -47,10 +47,10 @@ function SubmitActions() {
           {pending ? (
             <>
               <Spinner className="size-4" />
-              Creation...
+              Creating...
             </>
           ) : (
-            "Creer la langue"
+            "Create language"
           )}
         </Button>
       </div>
@@ -83,17 +83,16 @@ export function CreateLanguageForm({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-200 dark:text-slate-950 dark:hover:bg-slate-300">
         <LanguagesIcon className="size-4" />
-        Nouvelle langue
+        New language
       </DialogTrigger>
       <DialogContent className="flex max-h-[calc(100vh-2rem)] max-w-3xl flex-col overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 sm:max-h-[90vh]">
         <div className="relative shrink-0 overflow-hidden border-b border-slate-200 bg-[radial-gradient(circle_at_top_left,_rgba(15,23,42,0.08),_transparent_55%),linear-gradient(135deg,_rgba(248,250,252,1),_rgba(241,245,249,0.9))] px-6 py-6 dark:border-slate-800 dark:bg-[radial-gradient(circle_at_top_left,_rgba(148,163,184,0.14),_transparent_55%),linear-gradient(135deg,_rgba(2,6,23,1),_rgba(15,23,42,0.96))] sm:px-8">
           <DialogHeader className="space-y-2">
             <DialogTitle className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
-              Creer une langue
+              Create a language
             </DialogTitle>
             <DialogDescription className="max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">
-              Ajoutez une langue avec son code et, si besoin, son SVG de
-              drapeau.
+              Add a language with its code and, if needed, its flag SVG.
             </DialogDescription>
           </DialogHeader>
         </div>
@@ -105,12 +104,12 @@ export function CreateLanguageForm({
           <fieldset className="space-y-6">
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="create-language-name">Nom</Label>
+                <Label htmlFor="create-language-name">Name</Label>
                 <Input
                   id="create-language-name"
                   name="name"
                   required
-                  placeholder="Ex: Francais"
+                  placeholder="Example: French"
                   className="h-12 rounded-2xl border-slate-200 bg-slate-50 px-4 dark:border-slate-700 dark:bg-slate-900"
                 />
               </div>
@@ -137,11 +136,11 @@ export function CreateLanguageForm({
                 <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-900">
                   <div>
                     <p className="text-sm font-medium text-slate-900 dark:text-white">
-                      Langue active
+                      Active language
                     </p>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Les langues inactives ne devraient plus etre proposees
-                      dans les nouvelles lecons.
+                      Inactive languages should no longer be offered in new
+                      lessons.
                     </p>
                   </div>
                   <>
@@ -153,7 +152,7 @@ export function CreateLanguageForm({
                     <Switch
                       checked={active}
                       onCheckedChange={setActive}
-                      aria-label="Activer la langue"
+                      aria-label="Activate language"
                     />
                   </>
                 </div>

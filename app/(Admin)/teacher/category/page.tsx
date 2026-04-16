@@ -3,8 +3,8 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getServerSession } from "next-auth";
 import { CategoriesFeedbackToast } from "./categoriesFeedbackToast";
-import { CreateCategoryForm } from "./createCategoryForm";
 import { deleteCategoryAction } from "./categoryActions";
+import { CreateCategoryForm } from "./createCategoryForm";
 import { EditCategoryForm } from "./editCategoryForm";
 
 type TeacherCategoryPageProps = {
@@ -17,21 +17,21 @@ type TeacherCategoryPageProps = {
 };
 
 const successMessages: Record<string, string> = {
-  created: "La categorie a bien ete creee.",
-  updated: "La categorie a bien ete mise a jour.",
-  deleted: "La categorie a bien ete supprimee.",
+  created: "The category was created successfully.",
+  updated: "The category was updated successfully.",
+  deleted: "The category was deleted successfully.",
 };
 
 const errorMessages: Record<string, string> = {
-  unauthorized: "Vous devez etre connecte pour gerer les categories.",
-  missing_name: "Le nom de la categorie est obligatoire.",
-  missing_category_id: "Impossible de retrouver la categorie ciblee.",
-  category_not_found: "Cette categorie est introuvable.",
-  duplicate: "Une categorie avec ce nom existe deja.",
-  in_use: "Cette categorie est deja utilisee par des lecons.",
-  create_failed: "La creation de la categorie a echoue. Reessayez.",
-  update_failed: "La mise a jour de la categorie a echoue. Reessayez.",
-  delete_failed: "La suppression de la categorie a echoue. Reessayez.",
+  unauthorized: "You must be signed in to manage categories.",
+  missing_name: "The category name is required.",
+  missing_category_id: "Unable to find the target category.",
+  category_not_found: "This category could not be found.",
+  duplicate: "A category with this name already exists.",
+  in_use: "This category is already used by lessons.",
+  create_failed: "Creating the category failed. Please try again.",
+  update_failed: "Updating the category failed. Please try again.",
+  delete_failed: "Deleting the category failed. Please try again.",
 };
 
 export default async function TeacherCategoryPage({
@@ -43,10 +43,10 @@ export default async function TeacherCategoryPage({
     return (
       <section className="rounded-3xl border border-dashed border-slate-200 bg-slate-50 p-8 text-center text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
         <p className="text-sm uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-          Session requise
+          Session required
         </p>
         <h2 className="mt-3 text-2xl font-semibold text-slate-950 dark:text-white">
-          Connectez-vous pour gerer vos categories
+          Sign in to manage your categories
         </h2>
       </section>
     );
@@ -109,14 +109,14 @@ export default async function TeacherCategoryPage({
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm font-medium uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-              Taxonomie pedagogique
+              Learning taxonomy
             </p>
             <h1 className="mt-3 text-3xl font-semibold text-slate-950 dark:text-white">
               Categories
             </h1>
             <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-              Structurez vos lecons avec des categories claires, reutilisables
-              et faciles a maintenir.
+              Structure your lessons with clear, reusable, and easy-to-maintain
+              categories.
             </p>
           </div>
           <CreateCategoryForm
@@ -130,11 +130,10 @@ export default async function TeacherCategoryPage({
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm font-medium uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-              Vue d’ensemble
+              Overview
             </p>
             <h2 className="mt-2 text-2xl font-semibold text-slate-950 dark:text-white">
-              {teacher?.name ?? "Teacher"}, gerez votre bibliotheque de
-              categories
+              {teacher?.name ?? "Teacher"}, manage your category library
             </h2>
           </div>
           <div className="grid gap-3 sm:grid-cols-3 sm:items-center">
@@ -152,7 +151,7 @@ export default async function TeacherCategoryPage({
             </div>
             <div className="rounded-3xl bg-slate-50 p-4 text-slate-700 dark:bg-slate-900 dark:text-slate-200">
               <p className="text-xs uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-                Utilisees
+                Used
               </p>
               <p className="mt-2 text-2xl font-semibold">{usedCategories}</p>
             </div>
@@ -163,14 +162,13 @@ export default async function TeacherCategoryPage({
       {categories.length === 0 ? (
         <section className="rounded-3xl border border-dashed border-slate-200 bg-slate-50 p-8 text-center text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
           <p className="text-sm uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-            Aucune categorie
+            No categories
           </p>
           <h2 className="mt-3 text-2xl font-semibold text-slate-950 dark:text-white">
-            Vous n’avez encore cree aucune categorie
+            You have not created any categories yet
           </h2>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-            Ajoutez vos premieres categories pour alimenter le formulaire de
-            creation des lecons.
+            Add your first categories to feed the lesson creation form.
           </p>
         </section>
       ) : (
@@ -178,10 +176,10 @@ export default async function TeacherCategoryPage({
           <table className="min-w-full border-separate border-spacing-0 text-sm">
             <thead className="bg-slate-50 text-slate-500 dark:bg-slate-900 dark:text-slate-400">
               <tr>
-                <th className="px-6 py-4 text-left font-medium">Categorie</th>
-                <th className="px-6 py-4 text-left font-medium">Difficulte</th>
-                <th className="px-6 py-4 text-left font-medium">Statut</th>
-                <th className="px-6 py-4 text-left font-medium">Lecons</th>
+                <th className="px-6 py-4 text-left font-medium">Category</th>
+                <th className="px-6 py-4 text-left font-medium">Difficulty</th>
+                <th className="px-6 py-4 text-left font-medium">Status</th>
+                <th className="px-6 py-4 text-left font-medium">Lessons</th>
                 <th className="px-6 py-4 text-left font-medium">Actions</th>
               </tr>
             </thead>
@@ -202,7 +200,7 @@ export default async function TeacherCategoryPage({
                           {category.name}
                         </div>
                         <div className="text-sm text-slate-500 dark:text-slate-400">
-                          {category.description ?? "Aucune description"}
+                          {category.description ?? "No description"}
                         </div>
                       </div>
                     </div>
@@ -234,7 +232,7 @@ export default async function TeacherCategoryPage({
                           type="submit"
                           className="rounded-full border border-slate-200 bg-transparent px-3 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                         >
-                          Supprimer
+                          Delete
                         </Button>
                       </form>
                     </div>

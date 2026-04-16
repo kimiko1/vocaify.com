@@ -37,14 +37,14 @@ function SubmitActions() {
   return (
     <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-xs text-slate-500 dark:text-slate-400">
-        Minimum 8 caractères. Email unique requis.
+        Minimum 8 characters. A unique email is required.
       </p>
       <div className="flex items-center justify-end gap-3">
         <DialogClose
           disabled={pending}
           className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
         >
-          Annuler
+          Cancel
         </DialogClose>
         <Button
           type="submit"
@@ -54,10 +54,10 @@ function SubmitActions() {
           {pending ? (
             <>
               <Spinner className="size-4" />
-              Création en cours...
+              Creating...
             </>
           ) : (
-            "Créer l’utilisateur"
+            "Create user"
           )}
         </Button>
       </div>
@@ -89,7 +89,7 @@ export function CreateUserForm({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-200 dark:text-slate-950 dark:hover:bg-slate-300">
         <ShieldPlusIcon className="size-4" />
-        Ajouter un utilisateur
+        Add user
       </DialogTrigger>
 
       <DialogContent className="max-w-2xl overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100">
@@ -99,11 +99,11 @@ export function CreateUserForm({
           </div>
           <DialogHeader className="mt-4 space-y-2">
             <DialogTitle className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
-              Créer un nouveau compte
+              Create a new account
             </DialogTitle>
             <DialogDescription className="max-w-xl text-sm leading-6 text-slate-600 dark:text-slate-400">
-              Ajoute un utilisateur manuellement depuis l’interface admin. Le
-              mot de passe est hashé côté serveur avant l’enregistrement.
+              Add a user manually from the admin interface. The password is
+              hashed server-side before being stored.
             </DialogDescription>
           </DialogHeader>
         </div>
@@ -116,38 +116,38 @@ export function CreateUserForm({
           <fieldset className="space-y-6">
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="create-user-name">Nom complet</Label>
+                <Label htmlFor="create-user-name">Full name</Label>
                 <Input
                   id="create-user-name"
                   name="name"
                   type="text"
                   required
-                  placeholder="Ex: Marie Dupont"
+                  placeholder="Example: Marie Dupont"
                   className="h-12 rounded-2xl border-slate-200 bg-slate-50 px-4 dark:border-slate-700 dark:bg-slate-900"
                 />
               </div>
 
               <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="create-user-email">Adresse email</Label>
+                <Label htmlFor="create-user-email">Email address</Label>
                 <Input
                   id="create-user-email"
                   name="email"
                   type="email"
                   required
-                  placeholder="nom@exemple.com"
+                  placeholder="name@example.com"
                   className="h-12 rounded-2xl border-slate-200 bg-slate-50 px-4 dark:border-slate-700 dark:bg-slate-900"
                 />
               </div>
 
               <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="create-user-password">Mot de passe</Label>
+                <Label htmlFor="create-user-password">Password</Label>
                 <Input
                   id="create-user-password"
                   name="password"
                   type="password"
                   required
                   minLength={8}
-                  placeholder="Au moins 8 caracteres"
+                  placeholder="At least 8 characters"
                   className="h-12 rounded-2xl border-slate-200 bg-slate-50 px-4 dark:border-slate-700 dark:bg-slate-900"
                 />
               </div>
@@ -162,7 +162,7 @@ export function CreateUserForm({
                   className="w-full"
                 >
                   <NativeSelectOption value="" disabled>
-                    Selectionner un role
+                    Select a role
                   </NativeSelectOption>
                   {roles.map((role) => (
                     <NativeSelectOption key={role.id} value={role.id}>
@@ -174,8 +174,8 @@ export function CreateUserForm({
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
-              Le compte est créé immédiatement dans Prisma avec le role choisi,
-              puis devient visible dans la liste après validation.
+              The account is created immediately in Prisma with the selected
+              role, then becomes visible in the list after submission.
             </div>
 
             <SubmitActions />

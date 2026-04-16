@@ -38,14 +38,14 @@ function SubmitActions() {
   return (
     <div className="sticky bottom-0 flex flex-col-reverse gap-3 border-t border-slate-200 bg-white/95 pt-4 pb-1 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-xs text-slate-500 dark:text-slate-400">
-        Les changements se repercutent sur les formulaires de lecons.
+        Changes here flow through to lesson forms.
       </p>
       <div className="flex items-center justify-end gap-3">
         <DialogClose
           disabled={pending}
           className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
         >
-          Annuler
+          Cancel
         </DialogClose>
         <Button
           type="submit"
@@ -55,10 +55,10 @@ function SubmitActions() {
           {pending ? (
             <>
               <Spinner className="size-4" />
-              Mise a jour...
+              Updating...
             </>
           ) : (
-            "Enregistrer"
+            "Save"
           )}
         </Button>
       </div>
@@ -99,21 +99,20 @@ export function EditLanguageForm({
       }}
     >
       <DialogTrigger className="rounded-full border border-slate-200 bg-transparent px-3 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
-        Modifier
+        Edit
       </DialogTrigger>
       <DialogContent className="flex max-h-[calc(100vh-2rem)] max-w-3xl flex-col overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 sm:max-h-[90vh]">
         <div className="relative shrink-0 overflow-hidden border-b border-slate-200 bg-[radial-gradient(circle_at_top_left,_rgba(15,23,42,0.08),_transparent_55%),linear-gradient(135deg,_rgba(248,250,252,1),_rgba(241,245,249,0.9))] px-6 py-6 dark:border-slate-800 dark:bg-[radial-gradient(circle_at_top_left,_rgba(148,163,184,0.14),_transparent_55%),linear-gradient(135deg,_rgba(2,6,23,1),_rgba(15,23,42,0.96))] sm:px-8">
           <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/80 px-3 py-1 text-xs font-medium uppercase tracking-[0.24em] text-slate-500 backdrop-blur dark:border-slate-700/80 dark:bg-slate-900/80 dark:text-slate-300">
             <PencilLineIcon className="size-3.5" />
-            Edition
+            Edit
           </div>
           <DialogHeader className="mt-4 space-y-2">
             <DialogTitle className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
-              Modifier la langue
+              Edit language
             </DialogTitle>
             <DialogDescription className="max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">
-              Mettez a jour le libelle, le code et l’etat de disponibilite de
-              cette langue.
+              Update the label, code, and availability state of this language.
             </DialogDescription>
           </DialogHeader>
         </div>
@@ -125,7 +124,9 @@ export function EditLanguageForm({
           <fieldset className="space-y-6">
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor={`edit-language-name-${language.id}`}>Nom</Label>
+                <Label htmlFor={`edit-language-name-${language.id}`}>
+                  Name
+                </Label>
                 <Input
                   id={`edit-language-name-${language.id}`}
                   name="name"
@@ -166,10 +167,10 @@ export function EditLanguageForm({
                 <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-900">
                   <div>
                     <p className="text-sm font-medium text-slate-900 dark:text-white">
-                      Langue active
+                      Active language
                     </p>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Desactivez-la pour la retirer des nouveaux formulaires.
+                      Disable it to remove it from new forms.
                     </p>
                   </div>
                   <>
@@ -181,7 +182,7 @@ export function EditLanguageForm({
                     <Switch
                       checked={active}
                       onCheckedChange={setActive}
-                      aria-label="Activer la langue"
+                      aria-label="Activate language"
                     />
                   </>
                 </div>

@@ -55,14 +55,14 @@ function SubmitActions() {
   return (
     <div className="sticky bottom-0 flex flex-col-reverse gap-3 border-t border-slate-200 bg-white/95 pt-4 pb-1 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-xs text-slate-500 dark:text-slate-400">
-        Les changements sont enregistres uniquement pour votre lecon.
+        Changes are saved only for your lesson.
       </p>
       <div className="flex items-center justify-end gap-3">
         <DialogClose
           disabled={pending}
           className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
         >
-          Annuler
+          Cancel
         </DialogClose>
         <Button
           type="submit"
@@ -72,10 +72,10 @@ function SubmitActions() {
           {pending ? (
             <>
               <Spinner className="size-4" />
-              Mise a jour...
+              Updating...
             </>
           ) : (
-            "Enregistrer"
+            "Save"
           )}
         </Button>
       </div>
@@ -140,20 +140,20 @@ export function EditLessonForm({
       }}
     >
       <DialogTrigger className="rounded-full border border-slate-200 bg-transparent px-3 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
-        Modifier
+        Edit
       </DialogTrigger>
       <DialogContent className="flex max-h-[calc(100vh-2rem)] max-w-4xl flex-col overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 sm:max-h-[90vh]">
         <div className="relative shrink-0 overflow-hidden border-b border-slate-200 bg-[radial-gradient(circle_at_top_left,_rgba(15,23,42,0.08),_transparent_55%),linear-gradient(135deg,_rgba(248,250,252,1),_rgba(241,245,249,0.9))] px-6 py-6 dark:border-slate-800 dark:bg-[radial-gradient(circle_at_top_left,_rgba(148,163,184,0.14),_transparent_55%),linear-gradient(135deg,_rgba(2,6,23,1),_rgba(15,23,42,0.96))] sm:px-8">
           <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/80 px-3 py-1 text-xs font-medium uppercase tracking-[0.24em] text-slate-500 backdrop-blur dark:border-slate-700/80 dark:bg-slate-900/80 dark:text-slate-300">
             <PencilLineIcon className="size-3.5" />
-            Edition
+            Edit
           </div>
           <DialogHeader className="mt-4 space-y-2">
             <DialogTitle className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
-              Modifier la lecon
+              Edit lesson
             </DialogTitle>
             <DialogDescription className="max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">
-              Ajustez le contenu, le niveau et les metadonnees de votre lecon.
+              Adjust the content, level, and metadata of your lesson.
             </DialogDescription>
           </DialogHeader>
         </div>
@@ -166,7 +166,7 @@ export function EditLessonForm({
           <fieldset className="space-y-6">
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor={`edit-title-${lesson.id}`}>Titre</Label>
+                <Label htmlFor={`edit-title-${lesson.id}`}>Title</Label>
                 <Input
                   id={`edit-title-${lesson.id}`}
                   name="title"
@@ -189,7 +189,7 @@ export function EditLessonForm({
                 />
               </div>
               <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor={`edit-content-${lesson.id}`}>Contenu</Label>
+                <Label htmlFor={`edit-content-${lesson.id}`}>Content</Label>
                 <Textarea
                   id={`edit-content-${lesson.id}`}
                   name="content"
@@ -200,7 +200,7 @@ export function EditLessonForm({
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor={`edit-language-${lesson.id}`}>Langue</Label>
+                <Label htmlFor={`edit-language-${lesson.id}`}>Language</Label>
                 <NativeSelect
                   id={`edit-language-${lesson.id}`}
                   name="languageId"
@@ -217,7 +217,7 @@ export function EditLessonForm({
                 </NativeSelect>
               </div>
               <div className="space-y-2">
-                <Label htmlFor={`edit-category-${lesson.id}`}>Categorie</Label>
+                <Label htmlFor={`edit-category-${lesson.id}`}>Category</Label>
                 <NativeSelect
                   id={`edit-category-${lesson.id}`}
                   name="categoryId"
@@ -233,7 +233,7 @@ export function EditLessonForm({
                 </NativeSelect>
               </div>
               <div className="space-y-2">
-                <Label htmlFor={`edit-level-${lesson.id}`}>Niveau</Label>
+                <Label htmlFor={`edit-level-${lesson.id}`}>Level</Label>
                 <NativeSelect
                   id={`edit-level-${lesson.id}`}
                   name="level"
@@ -253,7 +253,7 @@ export function EditLessonForm({
                 </NativeSelect>
               </div>
               <div className="space-y-2">
-                <Label htmlFor={`edit-status-${lesson.id}`}>Statut</Label>
+                <Label htmlFor={`edit-status-${lesson.id}`}>Status</Label>
                 <NativeSelect
                   id={`edit-status-${lesson.id}`}
                   name="status"
@@ -272,7 +272,7 @@ export function EditLessonForm({
                 </NativeSelect>
               </div>
               <div className="space-y-2">
-                <Label htmlFor={`edit-duration-${lesson.id}`}>Duree</Label>
+                <Label htmlFor={`edit-duration-${lesson.id}`}>Duration</Label>
                 <Input
                   id={`edit-duration-${lesson.id}`}
                   name="duration"
@@ -284,7 +284,7 @@ export function EditLessonForm({
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor={`edit-price-${lesson.id}`}>Prix</Label>
+                <Label htmlFor={`edit-price-${lesson.id}`}>Price</Label>
                 <Input
                   id={`edit-price-${lesson.id}`}
                   name="price"
@@ -298,7 +298,7 @@ export function EditLessonForm({
               </div>
               <div className="space-y-2">
                 <Label htmlFor={`edit-maxStudents-${lesson.id}`}>
-                  Places max
+                  Max seats
                 </Label>
                 <Input
                   id={`edit-maxStudents-${lesson.id}`}
@@ -312,7 +312,7 @@ export function EditLessonForm({
               </div>
               <div className="space-y-2 sm:col-span-2">
                 <Label htmlFor={`edit-prerequisites-${lesson.id}`}>
-                  Prerequis
+                  Prerequisites
                 </Label>
                 <Textarea
                   id={`edit-prerequisites-${lesson.id}`}
@@ -324,7 +324,7 @@ export function EditLessonForm({
               </div>
               <div className="space-y-2 sm:col-span-2">
                 <Label htmlFor={`edit-learningOutcomes-${lesson.id}`}>
-                  Objectifs
+                  Objectives
                 </Label>
                 <Textarea
                   id={`edit-learningOutcomes-${lesson.id}`}
@@ -335,7 +335,7 @@ export function EditLessonForm({
                 />
               </div>
               <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor={`edit-materials-${lesson.id}`}>Materiels</Label>
+                <Label htmlFor={`edit-materials-${lesson.id}`}>Materials</Label>
                 <Textarea
                   id={`edit-materials-${lesson.id}`}
                   name="materials"

@@ -33,14 +33,14 @@ function SubmitActions() {
   return (
     <div className="sticky bottom-0 flex flex-col-reverse gap-3 border-t border-slate-200 bg-white/95 pt-4 pb-1 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-xs text-slate-500 dark:text-slate-400">
-        Donne un nom unique au role et choisis son statut initial.
+        Give the role a unique name and choose its initial status.
       </p>
       <div className="flex items-center justify-end gap-3">
         <DialogClose
           disabled={pending}
           className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
         >
-          Annuler
+          Cancel
         </DialogClose>
         <Button
           type="submit"
@@ -50,10 +50,10 @@ function SubmitActions() {
           {pending ? (
             <>
               <Spinner className="size-4" />
-              Creation en cours...
+              Creating...
             </>
           ) : (
-            "Creer le role"
+            "Create role"
           )}
         </Button>
       </div>
@@ -84,7 +84,7 @@ export function CreateRoleForm({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-200 dark:text-slate-950 dark:hover:bg-slate-300">
         <ShieldPlusIcon className="size-4" />
-        Ajouter un role
+        Add role
       </DialogTrigger>
 
       <DialogContent className="flex max-h-[calc(100vh-2rem)] max-w-2xl flex-col overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 sm:max-h-[90vh]">
@@ -94,11 +94,11 @@ export function CreateRoleForm({
           </div>
           <DialogHeader className="mt-4 space-y-2">
             <DialogTitle className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
-              Creer un nouveau role
+              Create a new role
             </DialogTitle>
             <DialogDescription className="max-w-xl text-sm leading-6 text-slate-600 dark:text-slate-400">
-              Ajoute un role administrable selon ton schema Prisma actuel avec
-              un nom, une description optionnelle et un statut.
+              Add a manageable role based on your current Prisma schema with a
+              name, an optional description, and a status.
             </DialogDescription>
           </DialogHeader>
         </div>
@@ -111,7 +111,7 @@ export function CreateRoleForm({
           <fieldset className="space-y-6">
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="create-role-name">Nom du role</Label>
+                <Label htmlFor="create-role-name">Role name</Label>
                 <Input
                   id="create-role-name"
                   name="name"
@@ -128,30 +128,30 @@ export function CreateRoleForm({
                   id="create-role-description"
                   name="description"
                   type="text"
-                  placeholder="Ex: Acces complet au panneau admin"
+                  placeholder="Example: Full access to the admin panel"
                   className="h-12 rounded-2xl border-slate-200 bg-slate-50 px-4 dark:border-slate-700 dark:bg-slate-900"
                 />
               </div>
 
               <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="create-role-status">Statut</Label>
+                <Label htmlFor="create-role-status">Status</Label>
                 <NativeSelect
                   id="create-role-status"
                   name="status"
                   defaultValue="active"
                   className="w-full"
                 >
-                  <NativeSelectOption value="active">Actif</NativeSelectOption>
+                  <NativeSelectOption value="active">Active</NativeSelectOption>
                   <NativeSelectOption value="pending">
-                    En attente
+                    Pending
                   </NativeSelectOption>
                 </NativeSelect>
               </div>
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
-              Le role est cree immediatement dans Prisma et pourra ensuite etre
-              assigne aux utilisateurs.
+              The role is created immediately in Prisma and can then be assigned
+              to users.
             </div>
 
             <SubmitActions />

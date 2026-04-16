@@ -1,10 +1,10 @@
+import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getServerSession } from "next-auth";
 import Link from "next/link";
-import { authOptions } from "@/lib/auth";
 
 const formatDate = (value: Date) =>
-  new Intl.DateTimeFormat("fr-FR", {
+  new Intl.DateTimeFormat("en-GB", {
     day: "2-digit",
     month: "short",
     year: "numeric",
@@ -17,10 +17,10 @@ export default async function TeacherDashboardPage() {
     return (
       <section className="rounded-3xl border border-dashed border-slate-200 bg-slate-50 p-8 text-center text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
         <p className="text-sm uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-          Session requise
+          Session required
         </p>
         <h2 className="mt-3 text-2xl font-semibold text-slate-950 dark:text-white">
-          Connectez-vous pour acceder a l’espace teacher
+          Sign in to access the teacher workspace
         </h2>
       </section>
     );
@@ -50,10 +50,10 @@ export default async function TeacherDashboardPage() {
     return (
       <section className="rounded-3xl border border-dashed border-slate-200 bg-slate-50 p-8 text-center text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
         <p className="text-sm uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-          Profil introuvable
+          Profile not found
         </p>
         <h2 className="mt-3 text-2xl font-semibold text-slate-950 dark:text-white">
-          Aucun profil enseignant correspondant a cette session
+          No teacher profile matches this session
         </h2>
       </section>
     );
@@ -79,14 +79,14 @@ export default async function TeacherDashboardPage() {
         <div className="grid gap-6 bg-[radial-gradient(circle_at_top_left,_rgba(15,23,42,0.08),_transparent_35%),linear-gradient(135deg,_rgba(248,250,252,1),_rgba(241,245,249,0.9))] p-6 dark:bg-[radial-gradient(circle_at_top_left,_rgba(148,163,184,0.14),_transparent_35%),linear-gradient(135deg,_rgba(2,6,23,1),_rgba(15,23,42,0.96))] lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)] lg:p-8">
           <div>
             <p className="text-sm font-medium uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-              Vue d’ensemble
+              Overview
             </p>
             <h1 className="mt-3 text-3xl font-semibold text-slate-950 dark:text-white">
-              Bonjour {teacher.name ?? "Teacher"}
+              Hello {teacher.name ?? "Teacher"}
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">
-              Gere tes lecons, suis leur statut editorial et garde un oeil sur
-              tes contenus les plus recents.
+              Manage your lessons, track their editorial status, and keep an eye
+              on your most recent content.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
@@ -94,7 +94,7 @@ export default async function TeacherDashboardPage() {
                 href="/teacher/lessons"
                 className="inline-flex items-center justify-center rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-200 dark:text-slate-950 dark:hover:bg-slate-300"
               >
-                Gerer mes lecons
+                Manage my lessons
               </Link>
             </div>
           </div>
@@ -102,7 +102,7 @@ export default async function TeacherDashboardPage() {
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-3xl border border-slate-200 bg-white/80 p-5 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80">
               <p className="text-xs uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-                Total lecons
+                Total lessons
               </p>
               <p className="mt-3 text-3xl font-semibold text-slate-950 dark:text-white">
                 {totalLessons}
@@ -118,7 +118,7 @@ export default async function TeacherDashboardPage() {
             </div>
             <div className="rounded-3xl border border-slate-200 bg-white/80 p-5 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80">
               <p className="text-xs uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-                Brouillons
+                Drafts
               </p>
               <p className="mt-3 text-3xl font-semibold text-slate-950 dark:text-white">
                 {draftLessons}
@@ -126,7 +126,7 @@ export default async function TeacherDashboardPage() {
             </div>
             <div className="rounded-3xl border border-slate-200 bg-white/80 p-5 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80">
               <p className="text-xs uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-                Archivees
+                Archived
               </p>
               <p className="mt-3 text-3xl font-semibold text-slate-950 dark:text-white">
                 {archivedLessons}
@@ -140,24 +140,24 @@ export default async function TeacherDashboardPage() {
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-sm font-medium uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-              Activite recente
+              Recent activity
             </p>
             <h2 className="mt-3 text-2xl font-semibold text-slate-950 dark:text-white">
-              Dernieres lecons modifiees
+              Latest updated lessons
             </h2>
           </div>
           <Link
             href="/teacher/lessons"
             className="text-sm font-medium text-slate-600 transition hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
           >
-            Voir tout
+            View all
           </Link>
         </div>
 
         <div className="mt-6 space-y-4">
           {teacher.lessons.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-6 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
-              Aucune lecon pour le moment.
+              No lessons yet.
             </div>
           ) : (
             teacher.lessons.map((lesson) => (
@@ -178,7 +178,7 @@ export default async function TeacherDashboardPage() {
                     {lesson.status}
                   </p>
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    Modifiee le {formatDate(lesson.updatedAt)}
+                    Updated on {formatDate(lesson.updatedAt)}
                   </p>
                 </div>
               </div>

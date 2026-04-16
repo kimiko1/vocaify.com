@@ -35,14 +35,14 @@ function SubmitActions() {
   return (
     <div className="sticky bottom-0 flex flex-col-reverse gap-3 border-t border-slate-200 bg-white/95 pt-4 pb-1 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-xs text-slate-500 dark:text-slate-400">
-        Les categories pilotent l’organisation des lecons.
+        Categories drive the organization of lessons.
       </p>
       <div className="flex items-center justify-end gap-3">
         <DialogClose
           disabled={pending}
           className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
         >
-          Annuler
+          Cancel
         </DialogClose>
         <Button
           type="submit"
@@ -52,10 +52,10 @@ function SubmitActions() {
           {pending ? (
             <>
               <Spinner className="size-4" />
-              Creation...
+              Creating...
             </>
           ) : (
-            "Creer la categorie"
+            "Create category"
           )}
         </Button>
       </div>
@@ -88,18 +88,17 @@ export function CreateCategoryForm({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-200 dark:text-slate-950 dark:hover:bg-slate-300">
         <FolderPlusIcon className="size-4" />
-        Nouvelle categorie
+        New category
       </DialogTrigger>
 
       <DialogContent className="flex max-h-[calc(100vh-2rem)] max-w-3xl flex-col overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 sm:max-h-[90vh]">
         <div className="relative shrink-0 overflow-hidden border-b border-slate-200 bg-[radial-gradient(circle_at_top_left,_rgba(15,23,42,0.08),_transparent_55%),linear-gradient(135deg,_rgba(248,250,252,1),_rgba(241,245,249,0.9))] px-6 py-6 dark:border-slate-800 dark:bg-[radial-gradient(circle_at_top_left,_rgba(148,163,184,0.14),_transparent_55%),linear-gradient(135deg,_rgba(2,6,23,1),_rgba(15,23,42,0.96))] sm:px-8">
           <DialogHeader className="space-y-2">
             <DialogTitle className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
-              Creer une categorie
+              Create a category
             </DialogTitle>
             <DialogDescription className="max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">
-              Definissez le positionnement pedagogique et visuel de la
-              categorie.
+              Define the pedagogical and visual positioning of the category.
             </DialogDescription>
           </DialogHeader>
         </div>
@@ -129,12 +128,12 @@ export function CreateCategoryForm({
                 <Textarea
                   id="create-category-description"
                   name="description"
-                  placeholder="Resume de la categorie"
+                  placeholder="Category summary"
                   className="min-h-24 rounded-2xl border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-900"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="create-category-color">Couleur</Label>
+                <Label htmlFor="create-category-color">Color</Label>
                 <Input
                   id="create-category-color"
                   name="color"
@@ -146,11 +145,11 @@ export function CreateCategoryForm({
                 <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-900">
                   <div>
                     <p className="text-sm font-medium text-slate-900 dark:text-white">
-                      Categorie active
+                      Active category
                     </p>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Les categories inactives restent visibles mais ne
-                      devraient plus etre utilisees.
+                      Inactive categories remain visible but should no longer be
+                      used.
                     </p>
                   </div>
                   <>
@@ -162,7 +161,7 @@ export function CreateCategoryForm({
                     <Switch
                       checked={active}
                       onCheckedChange={setActive}
-                      aria-label="Activer la categorie"
+                      aria-label="Activate category"
                     />
                   </>
                 </div>

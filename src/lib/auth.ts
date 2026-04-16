@@ -125,6 +125,6 @@ export const authOptions: NextAuthOptions = {
   },
   secret: process.env.AUTH_SECRET,
   pages: {
-    signIn: "/",
+    signIn: "/login",
   },
 };

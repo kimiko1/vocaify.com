@@ -11,6 +11,7 @@ type User = {
   email: string | null;
   emailVerified: Date | null;
   role: {
+    id: string;
     name: string;
   } | null;
 };
@@ -29,10 +30,10 @@ type UsersPageProps = {
   };
 };
 
-const formatUserRole = (user: User) => user.role?.name ?? "Sans role";
+const formatUserRole = (user: User) => user.role?.name ?? "No role";
 
 const formatUserStatus = (user: User) =>
-  user.emailVerified ? "Actif" : "En attente";
+  user.emailVerified ? "Active" : "Pending";
 
 const statusClasses = (user: User) =>
   user.emailVerified
@@ -40,24 +41,23 @@ const statusClasses = (user: User) =>
     : "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300";
 
 const successMessages: Record<string, string> = {
-  created: "L’utilisateur a bien ete cree.",
-  deleted: "L’utilisateur a bien ete supprime.",
-  updated: "L’utilisateur a bien ete mis a jour.",
+  created: "The user was created successfully.",
+  deleted: "The user was deleted successfully.",
+  updated: "The user was updated successfully.",
 };
 
 const errorMessages: Record<string, string> = {
-  missing_fields: "Le nom, l’email et le mot de passe sont obligatoires.",
-  invalid_email: "L’adresse email n’est pas valide.",
-  weak_password: "Le mot de passe doit contenir au moins 8 caracteres.",
-  missing_role: "Le role est obligatoire.",
-  invalid_role: "Le role selectionne est introuvable.",
-  duplicate_email: "Un utilisateur avec cet email existe deja.",
-  missing_user_id: "Impossible de retrouver l’utilisateur a supprimer.",
-  delete_failed: "La suppression de l’utilisateur a echoue. Reessayez.",
-  invalid_verification_status:
-    "Le statut de verification selectionne est invalide.",
-  update_failed: "La mise a jour de l’utilisateur a echoue. Reessayez.",
-  unknown: "La creation de l’utilisateur a echoue. Reessayez.",
+  missing_fields: "Name, email, password, and role are required.",
+  invalid_email: "The email address is not valid.",
+  weak_password: "The password must contain at least 8 characters.",
+  missing_role: "A role is required.",
+  invalid_role: "The selected role could not be found.",
+  duplicate_email: "A user with this email already exists.",
+  missing_user_id: "Unable to find the user to delete.",
+  delete_failed: "Deleting the user failed. Please try again.",
+  invalid_verification_status: "The selected verification status is invalid.",
+  update_failed: "Updating the user failed. Please try again.",
+  unknown: "Creating the user failed. Please try again.",
 };
 
 export default async function UsersPage({ searchParams }: UsersPageProps) {
@@ -78,6 +78,7 @@ export default async function UsersPage({ searchParams }: UsersPageProps) {
       emailVerified: true,
       role: {
         select: {
+          id: true,
           name: true,
         },
       },
@@ -120,14 +121,13 @@ export default async function UsersPage({ searchParams }: UsersPageProps) {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm font-medium uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-              Gestion des utilisateurs
+              User management
             </p>
             <h1 className="mt-3 text-3xl font-semibold text-slate-950 dark:text-white">
-              Liste des comptes
+              Account list
             </h1>
             <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-              modifiez ou désactivez des utilisateurs dans votre espace
-              d’administration.
+              Edit or deactivate users from your admin workspace.
             </p>
           </div>
 
@@ -147,12 +147,12 @@ export default async function UsersPage({ searchParams }: UsersPageProps) {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex-1">
             <label htmlFor="user-search" className="sr-only">
-              Rechercher un utilisateur
+              Search for a user
             </label>
             <input
               id="user-search"
               type="search"
-              placeholder="Rechercher par nom ou email"
+              placeholder="Search by name or email"
               className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-slate-400 focus:ring-2 focus:ring-slate-200 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-slate-600 dark:focus:ring-slate-800"
             />
           </div>
@@ -166,13 +166,13 @@ export default async function UsersPage({ searchParams }: UsersPageProps) {
             </div>
             <div className="rounded-3xl bg-slate-50 p-4 text-slate-700 dark:bg-slate-900 dark:text-slate-200">
               <p className="text-xs uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-                Vérifiés
+                Verified
               </p>
               <p className="mt-2 text-2xl font-semibold">{activeUsers}</p>
             </div>
             <div className="rounded-3xl bg-slate-50 p-4 text-slate-700 dark:bg-slate-900 dark:text-slate-200">
               <p className="text-xs uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-                En attente
+                Pending
               </p>
               <p className="mt-2 text-2xl font-semibold">{pendingUsers}</p>
             </div>
@@ -183,14 +183,14 @@ export default async function UsersPage({ searchParams }: UsersPageProps) {
       {users.length === 0 ? (
         <section className="rounded-3xl border border-dashed border-slate-200 bg-slate-50 p-8 text-center text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
           <p className="text-sm uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-            Aucun utilisateur
+            No users
           </p>
           <h2 className="mt-3 text-2xl font-semibold text-slate-950 dark:text-white">
-            Aucun compte trouvé
+            No accounts found
           </h2>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-            Aucun utilisateur n’est encore inscrit dans votre base de données.
-            Vous pouvez ajouter un nouvel utilisateur ou revenir plus tard.
+            No users have signed up in your database yet. You can add a new user
+            or come back later.
           </p>
         </section>
       ) : (
@@ -198,9 +198,9 @@ export default async function UsersPage({ searchParams }: UsersPageProps) {
           <table className="min-w-full border-separate border-spacing-0 text-sm">
             <thead className="bg-slate-50 text-slate-500 dark:bg-slate-900 dark:text-slate-400">
               <tr>
-                <th className="px-6 py-4 text-left font-medium">Utilisateur</th>
-                <th className="px-6 py-4 text-left font-medium">Rôle</th>
-                <th className="px-6 py-4 text-left font-medium">Statut</th>
+                <th className="px-6 py-4 text-left font-medium">User</th>
+                <th className="px-6 py-4 text-left font-medium">Role</th>
+                <th className="px-6 py-4 text-left font-medium">Status</th>
                 <th className="px-6 py-4 text-left font-medium">Actions</th>
               </tr>
             </thead>
@@ -212,7 +212,7 @@ export default async function UsersPage({ searchParams }: UsersPageProps) {
                 >
                   <td className="px-6 py-5">
                     <div className="font-semibold text-slate-900 dark:text-white">
-                      {user.name ?? "Utilisateur inconnu"}
+                      {user.name ?? "Unknown user"}
                     </div>
                     <div className="text-sm text-slate-500 dark:text-slate-400">
                       {user.email ?? "-"}
@@ -232,6 +232,7 @@ export default async function UsersPage({ searchParams }: UsersPageProps) {
                     <div className="flex flex-wrap gap-2">
                       <EditUserForm
                         user={user}
+                        roles={roles}
                         shouldOpenOnLoad={
                           actionForm === "update" && actionUserId === user.id
                         }
@@ -241,7 +242,7 @@ export default async function UsersPage({ searchParams }: UsersPageProps) {
                           type="submit"
                           className="rounded-full border border-slate-200 bg-transparent px-3 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                         >
-                          Supprimer
+                          Delete
                         </Button>
                       </form>
                     </div>

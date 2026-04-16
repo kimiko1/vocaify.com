@@ -3,8 +3,8 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getServerSession } from "next-auth";
 import { CreateLessonForm } from "./createLessonForm";
-import { deleteLessonAction } from "./lessonActions";
 import { EditLessonForm } from "./editLessonForm";
+import { deleteLessonAction } from "./lessonActions";
 import { LessonsFeedbackToast } from "./lessonsFeedbackToast";
 
 type TeacherLessonsPageProps = {
@@ -17,26 +17,24 @@ type TeacherLessonsPageProps = {
 };
 
 const successMessages: Record<string, string> = {
-  created: "La lecon a bien ete creee.",
-  updated: "La lecon a bien ete mise a jour.",
-  deleted: "La lecon a bien ete supprimee.",
+  created: "The lesson was created successfully.",
+  updated: "The lesson was updated successfully.",
+  deleted: "The lesson was deleted successfully.",
 };
 
 const errorMessages: Record<string, string> = {
-  unauthorized: "Vous devez etre connecte pour gerer vos lecons.",
-  missing_fields:
-    "Les champs obligatoires de la lecon doivent etre renseignes.",
-  invalid_level: "Le niveau selectionne est invalide.",
-  invalid_status: "Le statut selectionne est invalide.",
-  invalid_numbers:
-    "La duree, le prix et le nombre de places doivent etre valides.",
-  missing_language: "La langue selectionnee est introuvable.",
-  missing_category: "La categorie selectionnee est introuvable.",
-  missing_lesson_id: "Impossible de retrouver la lecon ciblee.",
-  lesson_not_found: "Cette lecon est introuvable ou ne vous appartient pas.",
-  create_failed: "La creation de la lecon a echoue. Reessayez.",
-  update_failed: "La mise a jour de la lecon a echoue. Reessayez.",
-  delete_failed: "La suppression de la lecon a echoue. Reessayez.",
+  unauthorized: "You must be signed in to manage your lessons.",
+  missing_fields: "Required lesson fields must be filled in.",
+  invalid_level: "The selected level is invalid.",
+  invalid_status: "The selected status is invalid.",
+  invalid_numbers: "Duration, price, and number of seats must be valid.",
+  missing_language: "The selected language could not be found.",
+  missing_category: "The selected category could not be found.",
+  missing_lesson_id: "Unable to find the target lesson.",
+  lesson_not_found: "This lesson could not be found or does not belong to you.",
+  create_failed: "Creating the lesson failed. Please try again.",
+  update_failed: "Updating the lesson failed. Please try again.",
+  delete_failed: "Deleting the lesson failed. Please try again.",
 };
 
 export default async function TeacherLessonsPage({
@@ -48,10 +46,10 @@ export default async function TeacherLessonsPage({
     return (
       <section className="rounded-3xl border border-dashed border-slate-200 bg-slate-50 p-8 text-center text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
         <p className="text-sm uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-          Session requise
+          Session required
         </p>
         <h2 className="mt-3 text-2xl font-semibold text-slate-950 dark:text-white">
-          Connectez-vous pour gerer vos lecons
+          Sign in to manage your lessons
         </h2>
       </section>
     );
@@ -66,10 +64,10 @@ export default async function TeacherLessonsPage({
     return (
       <section className="rounded-3xl border border-dashed border-slate-200 bg-slate-50 p-8 text-center text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
         <p className="text-sm uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-          Profil introuvable
+          Profile not found
         </p>
         <h2 className="mt-3 text-2xl font-semibold text-slate-950 dark:text-white">
-          Aucun profil enseignant correspondant a cette session
+          No teacher profile matches this session
         </h2>
       </section>
     );
@@ -149,14 +147,14 @@ export default async function TeacherLessonsPage({
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm font-medium uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-              Gestion des lecons
+              Lesson management
             </p>
             <h1 className="mt-3 text-3xl font-semibold text-slate-950 dark:text-white">
-              Mes lecons
+              My lessons
             </h1>
             <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-              Creez, editez ou archivez vos propres lecons depuis l’espace
-              teacher.
+              Create, edit, or archive your own lessons from the teacher
+              workspace.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -176,10 +174,10 @@ export default async function TeacherLessonsPage({
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm font-medium uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-              Vue d’ensemble
+              Overview
             </p>
             <h2 className="mt-2 text-2xl font-semibold text-slate-950 dark:text-white">
-              {teacher.name ?? "Teacher"}, gerez votre catalogue
+              {teacher.name ?? "Teacher"}, manage your catalog
             </h2>
           </div>
           <div className="grid gap-3 sm:grid-cols-3 sm:items-center">
@@ -191,13 +189,13 @@ export default async function TeacherLessonsPage({
             </div>
             <div className="rounded-3xl bg-slate-50 p-4 text-slate-700 dark:bg-slate-900 dark:text-slate-200">
               <p className="text-xs uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-                Actives
+                Active
               </p>
               <p className="mt-2 text-2xl font-semibold">{activeLessons}</p>
             </div>
             <div className="rounded-3xl bg-slate-50 p-4 text-slate-700 dark:bg-slate-900 dark:text-slate-200">
               <p className="text-xs uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-                Brouillons
+                Drafts
               </p>
               <p className="mt-2 text-2xl font-semibold">{draftLessons}</p>
             </div>
@@ -208,13 +206,13 @@ export default async function TeacherLessonsPage({
       {lessons.length === 0 ? (
         <section className="rounded-3xl border border-dashed border-slate-200 bg-slate-50 p-8 text-center text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
           <p className="text-sm uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-            Aucune lecon
+            No lessons
           </p>
           <h2 className="mt-3 text-2xl font-semibold text-slate-950 dark:text-white">
-            Vous n’avez encore cree aucune lecon
+            You have not created any lessons yet
           </h2>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-            Commencez par creer votre premiere lecon depuis cette page.
+            Start by creating your first lesson from this page.
           </p>
         </section>
       ) : (
@@ -222,10 +220,10 @@ export default async function TeacherLessonsPage({
           <table className="min-w-full border-separate border-spacing-0 text-sm">
             <thead className="bg-slate-50 text-slate-500 dark:bg-slate-900 dark:text-slate-400">
               <tr>
-                <th className="px-6 py-4 text-left font-medium">Lecon</th>
-                <th className="px-6 py-4 text-left font-medium">Categorie</th>
-                <th className="px-6 py-4 text-left font-medium">Langue</th>
-                <th className="px-6 py-4 text-left font-medium">Statut</th>
+                <th className="px-6 py-4 text-left font-medium">Lesson</th>
+                <th className="px-6 py-4 text-left font-medium">Category</th>
+                <th className="px-6 py-4 text-left font-medium">Language</th>
+                <th className="px-6 py-4 text-left font-medium">Status</th>
                 <th className="px-6 py-4 text-left font-medium">Actions</th>
               </tr>
             </thead>
@@ -274,7 +272,7 @@ export default async function TeacherLessonsPage({
                           type="submit"
                           className="rounded-full border border-slate-200 bg-transparent px-3 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                         >
-                          Supprimer
+                          Delete
                         </Button>
                       </form>
                     </div>

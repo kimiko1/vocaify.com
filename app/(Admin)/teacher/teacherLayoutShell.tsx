@@ -2,8 +2,10 @@
 
 import { PresenceHeartbeat } from "@/components/auth/presenceHeartbeat";
 import { SessionRoleSync } from "@/components/auth/sessionRoleSync";
+import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { useSession } from "next-auth/react";
+import { LogOut } from "lucide-react";
+import { signOut, useSession } from "next-auth/react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -38,7 +40,7 @@ export default function TeacherLayoutShell({
           <div className="mb-10">
             <div className="text-2xl font-semibold">Teacher Studio</div>
             <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-              Creez et gerez vos lecons depuis votre espace enseignant.
+              Create and manage your lessons from your teacher workspace.
             </p>
           </div>
 
@@ -61,7 +63,7 @@ export default function TeacherLayoutShell({
                   : "border border-transparent bg-transparent"
               }`}
             >
-              Mes lecons
+              My lessons
             </Link>
             <Link
               href="/teacher/category"
@@ -81,13 +83,13 @@ export default function TeacherLayoutShell({
                   : "border border-transparent bg-transparent"
               }`}
             >
-              Langues
+              Languages
             </Link>
           </nav>
 
           <div className="mt-auto rounded-3xl bg-slate-50 p-4 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
             <p className="text-xs uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-              Compte
+              Account
             </p>
             <p className="mt-2 text-sm font-semibold">
               {session?.user?.name ?? session?.user?.email ?? "Teacher"}
@@ -100,17 +102,17 @@ export default function TeacherLayoutShell({
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-xs uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-                  Interface enseignant Vocaify
+                  Vocaify teacher workspace
                 </p>
                 <h1 className="text-2xl font-semibold">
-                  Pilotez votre contenu pedagogique
+                  Manage your teaching content
                 </h1>
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
                 <div className="flex items-center gap-3 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
                   <span className="text-xs font-medium uppercase tracking-[0.20em] text-slate-500 dark:text-slate-400">
-                    {mounted ? (isDark ? "Mode sombre" : "Mode clair") : "Mode"}
+                    {mounted ? (isDark ? "Dark mode" : "Light mode") : "Theme"}
                   </span>
                   {mounted ? (
                     <Switch
@@ -118,12 +120,20 @@ export default function TeacherLayoutShell({
                       onCheckedChange={() =>
                         setTheme(isDark ? "light" : "dark")
                       }
-                      aria-label="Basculer le theme"
+                      aria-label="Toggle theme"
                     />
                   ) : (
                     <div className="h-5 w-12 rounded-full bg-slate-200 dark:bg-slate-700" />
                   )}
                 </div>
+                <Button
+                  variant="outline"
+                  className="h-12 rounded-2xl border-slate-300 bg-white/70 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900/60 dark:hover:bg-slate-900"
+                  onClick={() => signOut({ callbackUrl: "/" })}
+                >
+                  <LogOut className="size-4" />
+                  Sign out
+                </Button>
                 <div className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
                   Teacher
                 </div>
@@ -134,8 +144,7 @@ export default function TeacherLayoutShell({
           <main className="px-6 py-8 lg:px-8">
             <div className="mb-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
               <p className="text-sm text-slate-500 dark:text-slate-400">
-                Retrouvez ici vos statistiques, vos brouillons et vos lecons
-                publiees.
+                Find your stats, drafts, and published lessons here.
               </p>
             </div>
 

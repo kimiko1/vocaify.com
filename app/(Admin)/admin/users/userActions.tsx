@@ -118,10 +118,11 @@ async function updateUserAction(userId: string, formData: FormData) {
 
   const name = formData.get("name")?.toString().trim() ?? "";
   const email = formData.get("email")?.toString().trim().toLowerCase() ?? "";
+  const roleId = formData.get("roleId")?.toString().trim() ?? "";
   const verificationStatus =
     formData.get("verificationStatus")?.toString().trim().toLowerCase() ?? "";
 
-  if (!userId || !name || !email) {
+  if (!userId || !name || !email || !roleId) {
     usersRedirect({
       error: "missing_fields",
       form: "update",
@@ -134,6 +135,19 @@ async function updateUserAction(userId: string, formData: FormData) {
   if (!isValidEmail) {
     usersRedirect({
       error: "invalid_email",
+      form: "update",
+      userId,
+    });
+  }
+
+  const role = await prisma.role.findUnique({
+    where: { id: roleId },
+    select: { id: true },
+  });
+
+  if (!role) {
+    usersRedirect({
+      error: "invalid_role",
       form: "update",
       userId,
     });
@@ -178,12 +192,19 @@ async function updateUserAction(userId: string, formData: FormData) {
     });
   }
 
+  const selectedRole = role!;
+
   try {
     await prisma.user.update({
       where: { id: userId },
       data: {
         name,
         email,
+        role: {
+          connect: {
+            id: selectedRole.id,
+          },
+        },
         emailVerified:
           verificationStatus === "verified"
             ? (userToUpdate.emailVerified ?? new Date())

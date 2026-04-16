@@ -16,7 +16,7 @@ export async function requireAuthenticatedUser() {
   const session = await getServerSession(authOptions);
 
   if (!session?.user?.email) {
-    redirect("/");
+    redirect("/login");
   }
 
   const sessionUser = session.user;

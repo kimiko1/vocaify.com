@@ -38,14 +38,14 @@ function SubmitActions() {
   return (
     <div className="sticky bottom-0 flex flex-col-reverse gap-3 border-t border-slate-200 bg-white/95 pt-4 pb-1 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-xs text-slate-500 dark:text-slate-400">
-        La lecon sera rattachee a votre compte enseignant.
+        The lesson will be attached to your teacher account.
       </p>
       <div className="flex items-center justify-end gap-3">
         <DialogClose
           disabled={pending}
           className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
         >
-          Annuler
+          Cancel
         </DialogClose>
         <Button
           type="submit"
@@ -55,10 +55,10 @@ function SubmitActions() {
           {pending ? (
             <>
               <Spinner className="size-4" />
-              Creation en cours...
+              Creating...
             </>
           ) : (
-            "Creer la lecon"
+            "Create lesson"
           )}
         </Button>
       </div>
@@ -91,18 +91,18 @@ export function CreateLessonForm({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-200 dark:text-slate-950 dark:hover:bg-slate-300">
         <BookPlusIcon className="size-4" />
-        Nouvelle lecon
+        New lesson
       </DialogTrigger>
 
       <DialogContent className="flex max-h-[calc(100vh-2rem)] max-w-4xl flex-col overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 sm:max-h-[90vh]">
         <div className="relative shrink-0 overflow-hidden border-b border-slate-200 bg-[radial-gradient(circle_at_top_left,_rgba(15,23,42,0.08),_transparent_55%),linear-gradient(135deg,_rgba(248,250,252,1),_rgba(241,245,249,0.9))] px-6 py-6 dark:border-slate-800 dark:bg-[radial-gradient(circle_at_top_left,_rgba(148,163,184,0.14),_transparent_55%),linear-gradient(135deg,_rgba(2,6,23,1),_rgba(15,23,42,0.96))] sm:px-8">
           <DialogHeader className="space-y-2">
             <DialogTitle className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
-              Creer une lecon
+              Create a lesson
             </DialogTitle>
             <DialogDescription className="max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">
-              Renseignez les informations pedagogiques, la categorie et la
-              langue pour publier une nouvelle lecon.
+              Fill in the teaching details, category, and language to publish a
+              new lesson.
             </DialogDescription>
           </DialogHeader>
         </div>
@@ -115,12 +115,12 @@ export function CreateLessonForm({
           <fieldset className="space-y-6">
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="create-lesson-title">Titre</Label>
+                <Label htmlFor="create-lesson-title">Title</Label>
                 <Input
                   id="create-lesson-title"
                   name="title"
                   required
-                  placeholder="Ex: Les bases de la prononciation"
+                  placeholder="Example: The basics of pronunciation"
                   className="h-12 rounded-2xl border-slate-200 bg-slate-50 px-4 dark:border-slate-700 dark:bg-slate-900"
                 />
               </div>
@@ -129,22 +129,22 @@ export function CreateLessonForm({
                 <Textarea
                   id="create-lesson-description"
                   name="description"
-                  placeholder="Resume court de la lecon"
+                  placeholder="Short lesson summary"
                   className="min-h-24 rounded-2xl border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-900"
                 />
               </div>
               <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="create-lesson-content">Contenu</Label>
+                <Label htmlFor="create-lesson-content">Content</Label>
                 <Textarea
                   id="create-lesson-content"
                   name="content"
                   required
-                  placeholder="Contenu principal de la lecon"
+                  placeholder="Main lesson content"
                   className="min-h-40 rounded-2xl border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-900"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="create-lesson-language">Langue</Label>
+                <Label htmlFor="create-lesson-language">Language</Label>
                 <NativeSelect
                   id="create-lesson-language"
                   name="languageId"
@@ -153,7 +153,7 @@ export function CreateLessonForm({
                   required
                 >
                   <NativeSelectOption value="" disabled>
-                    Selectionner une langue
+                    Select a language
                   </NativeSelectOption>
                   {languages.map((language) => (
                     <NativeSelectOption key={language.id} value={language.id}>
@@ -164,7 +164,7 @@ export function CreateLessonForm({
                 </NativeSelect>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="create-lesson-category">Categorie</Label>
+                <Label htmlFor="create-lesson-category">Category</Label>
                 <NativeSelect
                   id="create-lesson-category"
                   name="categoryId"
@@ -173,7 +173,7 @@ export function CreateLessonForm({
                   required
                 >
                   <NativeSelectOption value="" disabled>
-                    Selectionner une categorie
+                    Select a category
                   </NativeSelectOption>
                   {categories.map((category) => (
                     <NativeSelectOption key={category.id} value={category.id}>
@@ -183,7 +183,7 @@ export function CreateLessonForm({
                 </NativeSelect>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="create-lesson-level">Niveau</Label>
+                <Label htmlFor="create-lesson-level">Level</Label>
                 <NativeSelect
                   id="create-lesson-level"
                   name="level"
@@ -202,7 +202,7 @@ export function CreateLessonForm({
                 </NativeSelect>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="create-lesson-status">Statut</Label>
+                <Label htmlFor="create-lesson-status">Status</Label>
                 <NativeSelect
                   id="create-lesson-status"
                   name="status"
@@ -220,7 +220,9 @@ export function CreateLessonForm({
                 </NativeSelect>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="create-lesson-duration">Duree (minutes)</Label>
+                <Label htmlFor="create-lesson-duration">
+                  Duration (minutes)
+                </Label>
                 <Input
                   id="create-lesson-duration"
                   name="duration"
@@ -232,7 +234,7 @@ export function CreateLessonForm({
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="create-lesson-price">Prix</Label>
+                <Label htmlFor="create-lesson-price">Price</Label>
                 <Input
                   id="create-lesson-price"
                   name="price"
@@ -245,7 +247,7 @@ export function CreateLessonForm({
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="create-lesson-maxStudents">Places max</Label>
+                <Label htmlFor="create-lesson-maxStudents">Max seats</Label>
                 <Input
                   id="create-lesson-maxStudents"
                   name="maxStudents"
@@ -257,31 +259,33 @@ export function CreateLessonForm({
                 />
               </div>
               <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="create-lesson-prerequisites">Prerequis</Label>
+                <Label htmlFor="create-lesson-prerequisites">
+                  Prerequisites
+                </Label>
                 <Textarea
                   id="create-lesson-prerequisites"
                   name="prerequisites"
-                  placeholder="Liste ou JSON serialize si necessaire"
+                  placeholder="List or serialized JSON if needed"
                   className="min-h-20 rounded-2xl border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-900"
                 />
               </div>
               <div className="space-y-2 sm:col-span-2">
                 <Label htmlFor="create-lesson-learningOutcomes">
-                  Objectifs pedagogiques
+                  Learning outcomes
                 </Label>
                 <Textarea
                   id="create-lesson-learningOutcomes"
                   name="learningOutcomes"
-                  placeholder="Ce que l’etudiant saura faire a la fin"
+                  placeholder="What the student will be able to do at the end"
                   className="min-h-20 rounded-2xl border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-900"
                 />
               </div>
               <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="create-lesson-materials">Materiels</Label>
+                <Label htmlFor="create-lesson-materials">Materials</Label>
                 <Textarea
                   id="create-lesson-materials"
                   name="materials"
-                  placeholder="Supports, liens, fichiers, etc."
+                  placeholder="Resources, links, files, etc."
                   className="min-h-20 rounded-2xl border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-900"
                 />
               </div>
