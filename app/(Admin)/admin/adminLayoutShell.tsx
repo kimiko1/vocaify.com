@@ -77,6 +77,16 @@ export default function AdminLayoutShell({ children }: AdminLayoutShellProps) {
             >
               Users
             </Link>
+            <Link
+              href="/admin/reviews"
+              className={`block rounded-2xl px-4 py-3 transition hover:bg-slate-100 dark:hover:bg-slate-800 ${
+                isActive("/admin/reviews")
+                  ? "border border-slate-300 bg-slate-100 font-medium dark:border-slate-700 dark:bg-slate-950"
+                  : "border border-transparent bg-transparent dark:bg-transparent"
+              }`}
+            >
+              Reviews
+            </Link>
           </nav>
 
           <div className="mt-auto rounded-3xl bg-slate-50 p-4 text-slate-700 dark:bg-slate-800 dark:text-slate-200">

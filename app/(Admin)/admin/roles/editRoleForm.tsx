@@ -17,23 +17,11 @@ import {
   NativeSelectOption,
 } from "@/components/ui/native-select";
 import { Spinner } from "@/components/ui/spinner";
+import { EditRoleFormProps } from "@/types/roles";
 import { PencilLineIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { updateRoleAction } from "./roleActions";
-
-type EditRoleFormProps = {
-  role: {
-    id: string;
-    name: string;
-    description: string | null;
-    status: string;
-    _count: {
-      UserRole: number;
-    };
-  };
-  shouldOpenOnLoad?: boolean;
-};
 
 function SubmitActions() {
   const { pending } = useFormStatus();

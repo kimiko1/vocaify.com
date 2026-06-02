@@ -1,7 +1,7 @@
 import { BookOpen } from "lucide-react";
 import dynamic from "next/dynamic";
 import CardsDisplay from "./(Home)/cardsNavigations";
-import RewiewsDisplay from "./(Home)/reviews";
+import ReviewsDisplay from "./review/reviewsDisplay";
 
 const HomeHeaderAuth = dynamic(
   () =>
@@ -25,7 +25,7 @@ export default function HomePage() {
 
       <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-6 sm:px-6 lg:px-8 lg:pb-28">
         <header className="sticky top-4 z-20 mb-10 rounded-full border border-white/70 bg-white/75 px-4 py-3 shadow-[0_18px_50px_rgba(15,23,42,0.08)] backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/55 sm:px-6">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col flex-row sm:items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="flex size-10 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#0f172a,#0284c7)] text-white shadow-lg shadow-sky-500/20">
                 <BookOpen className="size-5" />
@@ -35,7 +35,7 @@ export default function HomePage() {
                   VOCAIFY
                 </p>
                 <p className="text-sm text-slate-600 dark:text-slate-300">
-                  Learning hub pour contenus et operations
+                  dsdsd
                 </p>
               </div>
             </div>
@@ -47,7 +47,7 @@ export default function HomePage() {
         </header>
 
         <CardsDisplay />
-        <RewiewsDisplay />
+        <ReviewsDisplay />
 
         {/* TODO: REVIEWS */}
       </div>

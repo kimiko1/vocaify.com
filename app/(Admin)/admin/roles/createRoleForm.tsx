@@ -21,11 +21,7 @@ import { ShieldPlusIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { createRoleAction } from "./roleActions";
-
-type CreateRoleFormProps = {
-  status?: string;
-  shouldOpenOnLoad?: boolean;
-};
+import { CreateRoleFormProps } from "@/types/roles";
 
 function SubmitActions() {
   const { pending } = useFormStatus();

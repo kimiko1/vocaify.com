@@ -4,25 +4,8 @@ import { CreateRoleForm } from "./createRoleForm";
 import { EditRoleForm } from "./editRoleForm";
 import { deleteRoleAction } from "./roleActions";
 import { RolesFeedbackToast } from "./rolesFeedbackToast";
+import { Role, RolesPageProps } from "@/types/roles";
 
-type Role = {
-  id: string;
-  name: string;
-  description: string | null;
-  status: string;
-  _count: {
-    UserRole: number;
-  };
-};
-
-type RolesPageProps = {
-  searchParams?: {
-    status?: string;
-    error?: string;
-    form?: string;
-    roleId?: string;
-  };
-};
 
 const formatRoleStatus = (role: Role) =>
   role.status === "active" ? "Active" : "Pending";

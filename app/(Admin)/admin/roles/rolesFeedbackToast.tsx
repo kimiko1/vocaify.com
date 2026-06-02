@@ -1,13 +1,8 @@
 "use client";
 
+import { RolesFeedbackToastProps } from "@/types/roles";
 import { useEffect } from "react";
 import { toast } from "sonner";
-
-type RolesFeedbackToastProps = {
-  successMessage?: string | null;
-  errorMessage?: string | null;
-  feedbackKey?: string;
-};
 
 export function RolesFeedbackToast({
   successMessage,
